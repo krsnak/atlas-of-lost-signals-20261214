@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101416"><meta name="description" content="An interactive observatory for impossible signals. / Interaktivní observatoř nemožných signálů.">
+<title>Atlas ztracených signálů / Atlas of Lost Signals</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Přeskočit na obsah</a>
+<header class="top">
+  <button class="brand" id="brand" type="button" aria-label="Atlas"><span class="brand-mark" aria-hidden="true">✳</span><span>ATLAS<span class="brand-sub">/ 07 — OBSERVATORY</span></span></button>
+  <nav data-aria="navigation" aria-label="Navigace"><a href="#archive" data-i="navArchive">Archiv</a><a href="#mission" data-i="navMission">Mise</a></nav>
+  <div class="top-right"><span class="status"><i></i><span data-i="online" id="observatoryStatus">PŘÍJEM AKTIVNÍ</span></span><button class="lang" id="lang" type="button" aria-label="Switch to English">EN <span>↗</span></button></div>
+</header>
+<main id="main">
+<section class="hero shell" aria-labelledby="headline">
+  <div class="hero-copy">
+    <div class="eyebrow"><span class="small-line"></span><span data-i="edition">NEZÁVISLÁ OBSERVATOŘ / OD ROKU 1977</span></div>
+    <p class="issue">07<span> / </span>∞</p>
+    <h1 id="headline"><span data-i="hero1">Poslouchej.</span><br><em data-i="hero2">Vesmír odpovídá.</em></h1>
+    <p class="intro" data-i="intro">Na okraji známého světa zachycujeme stopy, které do mapy nepatří. Nalaď přijímač, otevři archiv a vydej se pro signály, než se ztratí.</p>
+    <div class="hero-actions"><a class="primary" href="#mission"><span data-i="begin">Zahájit misi</span><span aria-hidden="true">↗</span></a><a class="text-link" href="#archive"><span data-i="explore">Prozkoumat archiv</span><span aria-hidden="true">↓</span></a></div>
+    <div class="coordinates"><span>49° 57′ N</span><span>17° 00′ E</span><span data-i="fiction">FIKTIVNÍ VÝPRAVA / REÁLNÁ ZVĚDAVOST</span></div>
+  </div>
+  <div class="instrument">
+    <div class="instrument-head"><span>AT-07 <span class="muted">/</span> <span data-i="receiver">PŘIJÍMAČ</span></span><span class="live"><i></i> LIVE</span></div>
+    <div class="radar" id="radar">
+      <svg class="radar-svg" viewBox="0 0 360 360" aria-hidden="true">
+        <defs><radialGradient id="glow"><stop stop-color="#b6e7bf" stop-opacity=".12"/><stop offset="1" stop-color="#b6e7bf" stop-opacity="0"/></radialGradient><pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#b6e7bf" stroke-opacity=".065"/></pattern></defs>
+        <circle cx="180" cy="180" r="160" fill="url(#glow)"/><circle cx="180" cy="180" r="158" fill="url(#grid)" stroke="#b6e7bf" stroke-opacity=".5"/>
+        <g fill="none" stroke="#b6e7bf" stroke-opacity=".2"><circle cx="180" cy="180" r="119"/><circle cx="180" cy="180" r="80"/><circle cx="180" cy="180" r="40"/><path d="M22 180H338M180 22V338M68 68L292 292M292 68L68 292" stroke-dasharray="3 7"/><path d="M100 304L129 190L220 112L278 238L129 190" stroke="#eacb9f" stroke-opacity=".56" stroke-dasharray="3 6"/></g>
+        <g fill="#eacb9f"><circle cx="100" cy="304" r="2"/><circle cx="129" cy="190" r="4"/><circle cx="220" cy="112" r="3"/><circle cx="278" cy="238" r="3"/></g>
+        <g fill="#aabdb0" opacity=".8" font-size="9" font-family="monospace"><text x="179" y="13" text-anchor="middle">000</text><text x="347" y="184">90</text><text x="180" y="354" text-anchor="middle">180</text><text x="1" y="184">270</text></g>
+        <path class="sweep" d="M180 180L180 22A158 158 0 0 1 270 50Z" fill="#b6e7bf" opacity=".12"/>
+        <path class="secret-constellation" d="M180 61L299 180L180 299L180 61" fill="none" stroke="#f3ba83" stroke-width="1.8" stroke-dasharray="4 5"/><circle cx="180" cy="180" r="4" fill="#f2bc86"/><circle cx="180" cy="180" r="11" fill="none" stroke="#f2bc86" stroke-opacity=".6"/>
+      </svg>
+      <button type="button" class="radar-node north" data-node="N" data-aria="nodeNorth" aria-label="Sever">N</button>
+      <button type="button" class="radar-node east" data-node="E" data-aria="nodeEast" aria-label="Východ">E</button>
+      <button type="button" class="radar-node south" data-node="S" data-aria="nodeSouth" aria-label="Jih">S</button>
+      <button type="button" id="moon" class="moon" data-aria="moon" aria-label="Měsíc"><span></span></button>
+      <div class="radar-caption" id="bearing" aria-live="polite">AZ 041°</div>
+    </div>
+    <div class="frequency">
+      <div class="frequency-top"><label for="frequency" data-i="frequency">FREKVENCE / MHz</label><output id="freqValue" for="frequency">91.3</output></div>
+      <div class="tuning"><button type="button" class="tune" id="freqDown" data-aria="freqDown" aria-label="Snížit frekvenci">−</button><input id="frequency" type="range" min="80" max="100" step="0.1" value="91.3"><button type="button" class="tune" id="freqUp" data-aria="freqUp" aria-label="Zvýšit frekvenci">+</button></div>
+      <div class="freq-ticks" aria-hidden="true"><span>80</span><span>85</span><span>90</span><span>95</span><span>100</span></div>
+      <p class="signal-line"><span class="signal-light"></span><span id="signalText" aria-live="polite">Slabý signál. Pokračuj v ladění.</span></p>
+    </div>
+  </div>
+</section>
+<div class="ticker" aria-label="Signal data"><span>◆ 07 / UNCHARTED</span><span>— 88.8 —</span><span>✴ 03:17 UTC</span><span>NOISE FLOOR −94 dB</span><span>◆ N → E → S</span><span>01 / FIRST CONTACT</span></div>
+<section class="shell archive section" id="archive" aria-labelledby="archiveHeading">
+  <div class="section-top"><div><p class="eyebrow"><span class="small-line"></span>01 / <span data-i="archiveLabel">ZÁZNAMY</span></p><h2 id="archiveHeading" data-i="archiveHeading">Z jiného ticha.</h2></div><p data-i="archiveIntro">Tři zachycené anomálie. Každá má svůj příběh. Otevři záznam a poslechni si jeho ozvěnu.</p></div>
+  <div class="archive-grid" role="group" data-aria="recordGroup" aria-label="Záznamy">
+    <button class="record selected" type="button" data-record="0" aria-pressed="true"><span class="record-meta">01 <span> / </span> 02.03.1977 <span class="record-arrow">↗</span></span><span class="record-art ripple"><svg viewBox="0 0 220 130" aria-hidden="true"><g fill="none" stroke="currentColor"><ellipse cx="110" cy="65" rx="98" ry="36"/><ellipse cx="110" cy="65" rx="75" ry="28"/><ellipse cx="110" cy="65" rx="52" ry="19"/><ellipse cx="110" cy="65" rx="30" ry="10"/><path d="M12 65H208M110 10V120" stroke-dasharray="2 6"/></g><circle cx="110" cy="65" r="5" fill="currentColor"/></svg></span><span class="record-title" data-i="record0">Ozvěna bez zdroje</span><span class="record-tag" data-i="tag0">AKUSTICKÁ ANOMÁLIE</span></button>
+    <button class="record" type="button" data-record="1" aria-pressed="false"><span class="record-meta">02 <span> / </span> 19.08.1986 <span class="record-arrow">↗</span></span><span class="record-art prism"><svg viewBox="0 0 220 130" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M110 10L192 108H28Z M110 10V108 M28 108L150 60L192 108 M70 60L150 60 M70 60L110 108" stroke-width="1"/><circle cx="110" cy="72" r="55" stroke-dasharray="2 7"/></g><circle cx="110" cy="10" r="4" fill="currentColor"/></svg></span><span class="record-title" data-i="record1">Město ze světla</span><span class="record-tag" data-i="tag1">OPTICKÁ ANOMÁLIE</span></button>
+    <button class="record" type="button" data-record="2" aria-pressed="false"><span class="record-meta">03 <span> / </span> 11.12.1999 <span class="record-arrow">↗</span></span><span class="record-art waveform"><svg viewBox="0 0 220 130" aria-hidden="true"><g fill="none" stroke="currentColor"><path d="M6 65H214M110 10V120" stroke-dasharray="2 5"/><path d="M6 65L25 65L32 51L42 83L52 22L65 107L78 43L89 76L100 65L120 65L130 36L141 92L151 53L165 72L181 65H214" stroke-width="2"/><path d="M6 86H214M6 44H214" opacity=".35"/></g></svg></span><span class="record-title" data-i="record2">Minuta navíc</span><span class="record-tag" data-i="tag2">ČASOVÁ ANOMÁLIE</span></button>
+  </div>
+  <div class="record-detail" id="recordDetail" aria-live="polite"><div class="record-detail-copy"><span class="record-index" id="recordIndex">01 / 03</span><h3 id="recordTitle">Ozvěna bez zdroje</h3><p id="recordBody">Přijímač zachytil vlastní signál o jedenáct sekund dříve, než byl vyslán. Ve chvíli, kdy se experiment opakoval, už v éteru nezbylo nic než šum.</p></div><div class="audio-controls"><button type="button" class="outline" id="audio"><span class="play-icon" aria-hidden="true">▷</span><span id="audioLabel">Přehrát ozvěnu</span></button><span data-i="audioNote">SYNTETICKÁ SONIFIKACE / 4 s</span><span id="audioStatus" role="status"></span></div></div>
+</section>
+<section class="mission section" id="mission" aria-labelledby="missionHeading"><div class="shell">
+<div class="section-top"><div><p class="eyebrow"><span class="small-line"></span>02 / <span data-i="missionLabel">ZÁCHRANNÁ OPERACE</span></p><h2 id="missionHeading" data-i="missionHeading">Signály v bouři.</h2></div><p data-i="missionIntro">Vezmi průzkumnou sondu do ztraceného sektoru. Čtyři signály čekají na záchranu. Každý pohyb má svou cenu.</p></div>
+<div class="game-frame">
+<div class="game-side"><span class="game-code">SIM / 07 — 004</span><h3 data-i="gameTitle">Tichý návrat</h3><p data-i="gameRules">Sesbírej 4 signály a vrať se na základnu. Máš 28 jednotek energie a 2 štíty. Bouře se pohybuje po každém kroku. Pozor na červené sektory.</p><div class="legend"><span><i class="legend-home">⌂</i><span data-i="home">Základna</span></span><span><i class="legend-signal">✳</i><span data-i="signal">Signál</span></span><span><i class="legend-storm">×</i><span data-i="storm">Bouře</span></span><span><i class="legend-next">□</i><span data-i="nextStorm">Další pozice bouře</span></span></div><button class="primary game-start" id="startGame" type="button"><span id="startLabel" data-i="start">Spustit simulaci</span><span aria-hidden="true">↗</span></button><p class="game-hint" data-i="controls">Šipky nebo WASD na herní ploše / dotykové ovládání níže.</p></div>
+<div class="game-main"><div class="stats"><div><span data-i="energy">ENERGIE</span><strong id="energy">28</strong></div><div><span data-i="shield">ŠTÍTY</span><strong id="shield">2</strong></div><div><span data-i="signals">SIGNÁLY</span><strong id="collected">0/4</strong></div><div><span data-i="score">SKÓRE</span><strong id="score">000</strong></div></div>
+<div id="board" class="board" tabindex="0" role="group" data-aria="board" aria-label="Herní plocha, použij šipky" aria-describedby="gameStatus"></div>
+<p class="game-status" id="gameStatus" role="status" aria-live="polite">Sonda čeká na start.</p>
+<div class="game-controls" role="group" data-aria="movement" aria-label="Pohyb"><button type="button" data-move="up" data-aria="up" aria-label="Nahoru">↑</button><button type="button" data-move="left" data-aria="left" aria-label="Vlevo">←</button><button type="button" data-move="down" data-aria="down" aria-label="Dolů">↓</button><button type="button" data-move="right" data-aria="right" aria-label="Vpravo">→</button></div>
+</div></div></div></section>
+<section class="shell discoveries section" aria-labelledby="discoverHeading"><div class="discover-copy"><p class="eyebrow"><span class="small-line"></span>03 / <span data-i="discoverLabel">NEVIDITELNÁ MAPA</span></p><h2 id="discoverHeading" data-i="discoverHeading">Ne všechno je na mapě.</h2><p data-i="discoverIntro">V observatoři se ukrývá pět drobných anomálií. Všímej si opakování, čísel a směrů. Zvědavost je lepší přístroj než dalekohled.</p><button id="resetEggs" class="text-link" type="button" data-i="reset">Vynulovat objevy</button></div><div class="discover-panel"><div class="discover-top"><span data-i="found">OBJEVENO</span><strong id="eggCount">0 / 5</strong></div><div id="eggSlots" class="egg-slots"></div><p id="eggMessage" class="egg-message" aria-live="polite" data-i="eggEmpty">Zatím je všude ticho.</p></div></section>
+</main>
+<footer class="footer"><div class="shell footer-inner"><span>✳ ATLAS / 07</span><span data-i="footer">Fiktivní observatoř. Skutečná interaktivní výprava.</span><button id="stamp" type="button" class="stamp" data-aria="stamp" aria-label="Časový otisk 03:17">03:17 <span>UTC</span></button><a href="#main" data-i="top">Zpět nahoru ↑</a></div></footer>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body></html>

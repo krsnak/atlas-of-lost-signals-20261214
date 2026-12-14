@@ -1,0 +1,6 @@
+evidence/
+ACCEPTANCE.md
+PROJECT_STATE.md
+EGG_KEY.md
+*.log
+.DS_Store
